@@ -36,6 +36,10 @@
   "routes": [
     { "pattern": "egov-check.ippoan.org", "custom_domain": true }
   ],
+  // 本番の e-Gov 認証サーバ (account.e-gov.go.jp、Akamai 配下) は、Worker が米国の
+  // データセンター (SEA / LAX) で動いたとき /token に HTML を返して 500 になった。
+  // e-Gov は AWS 東京なので、Worker を東京近くで動かす。env へは継承されない (staging は sbx で問題なし)。
+  "placement": { "region": "aws:ap-northeast-1" },
   // egov-staging worker への service binding。public URL 経由だと
   // egov-staging.ippoan.org に掛かった Cloudflare Access (host 全体保護) に
   // server-to-server fetch が 302 され、ログイン HTML を res.json() しようとして
