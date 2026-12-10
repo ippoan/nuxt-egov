@@ -66,6 +66,11 @@ name = "egov-prod"
 workers_dev = false
 routes = []
 
+# e-Gov 本番 (Akamai 配下、AWS 東京) へ日本から出るよう、Worker を東京近くで動かす。
+# 米国のデータセンターから叩くと認証サーバが HTML を返すことがあった。
+[env.prod.placement]
+region = "aws:ap-northeast-1"
+
 [env.prod.vars]
 EGOV_AUTH_BASE = "https://account.e-gov.go.jp/auth"
 EGOV_API_BASE = "https://api.e-gov.go.jp/shinsei/v2"

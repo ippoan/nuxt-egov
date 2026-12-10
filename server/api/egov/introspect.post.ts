@@ -21,12 +21,13 @@ export default defineEventHandler(async (event) => {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
+      'Accept': 'application/json',
       'Authorization': `Basic ${basicAuth}`,
     },
     body: params,
   })
 
-  const data = await res.json()
+  const data = await readEgovAuthJson(res, 'introspect')
 
   if (!res.ok) {
     throw createError({ statusCode: res.status, data })
